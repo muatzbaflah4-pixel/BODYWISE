@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BODYWISE | رفيقك الصحي</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+--bg:#081411;
+--panel:#10221c;
+--panel2:#142a23;
+--green:#35d39a;
+--mint:#a0f2cf;
+--white:#f4fff9;
+--muted:#9aafa5;
+--line:#254237;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;background:var(--bg);color:var(--white);
+font-family:'Cairo',sans-serif
+}
+header{
+padding:18px 7%;display:flex;align-items:center;
+justify-content:space-between;border-bottom:1px solid var(--line);
+position:sticky;top:0;background:#081411ed;z-index:10;
+backdrop-filter:blur(15px)
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--green)}
+nav a{
+color:var(--muted);text-decoration:none;margin:0 9px;
+font-size:13px
+}
+nav a:hover{color:var(--green)}
+.btn{
+background:var(--green);color:#062017;border:0;
+padding:12px 22px;border-radius:12px;
+font-family:inherit;font-weight:800;cursor:pointer
+}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{
+padding:65px 7% 45px;display:grid;
+grid-template-columns:1.2fr .8fr;gap:30px;align-items:center
+}
+.tag{color:var(--green);font-size:13px;font-weight:bold}
+h1{font-size:clamp(35px,5vw,60px);line-height:1.4;margin:15px 0}
+h1 span{color:var(--green)}
+.hero p,.card p{color:var(--muted);line-height:2;font-size:14px}
+.hero-card{
+background:linear-gradient(145deg,#183b2e,#10231c);
+border:1px solid #315746;border-radius:25px;padding:30px;
+box-shadow:0 20px 70px #0005
+}
+.big{font-size:55px;color:var(--green);font-weight:900}
+section{padding:35px 7%}
+.section-title{font-size:26px;margin-bottom:8px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{
+background:var(--panel);border:1px solid var(--line);
+padding:22px;border-radius:18px
+}
+.card h3{margin:8px 0}
+.icon{font-size:27px}
+label{
+display:block;color:var(--mint);font-size:13px;
+margin:14px 0 7px
+}
+input,select,textarea{
+width:100%;padding:13px;background:#091812;
+border:1px solid var(--line);border-radius:10px;
+color:white;font-family:inherit;outline:none
+}
+input:focus,select:focus{border-color:var(--green)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{
+margin-top:20px;padding:20px;border-radius:15px;
+background:#0a1a14;border:1px solid var(--line);display:none
+}
+.result h3{color:var(--green)}
+.result-number{font-size:27px;font-weight:900;color:var(--green)}
+.notice{
+background:#2a2919;border:1px solid #665c2b;
+color:#eee1a2;padding:15px;border-radius:12px;
+font-size:12px;line-height:1.9;margin-top:15px
+}
+.assistant{
+background:linear-gradient(145deg,#11271e,#0d1c17);
+border:1px solid var(--line);border-radius:20px;padding:24px
+}
+.chat{
+height:330px;overflow-y:auto;padding:12px;
+background:#08140f;border-radius:12px;margin-bottom:15px
+}
+.msg{
+padding:11px 14px;border-radius:12px;margin:9px 0;
+max-width:90%;font-size:13px;line-height:2;
+white-space:pre-wrap;overflow-wrap:anywhere
+}
+.bot{background:#183a2c;color:#eafff4}
+.user{background:#225a43;margin-right:auto}
+.chat-input{display:flex;gap:8px}
+.chat-input input{flex:1;min-width:0}
+.small{font-size:11px;color:var(--muted);line-height:1.8}
+.status{font-size:12px;color:var(--green);margin-bottom:12px}
+footer{
+text-align:center;padding:30px;color:var(--muted);
+border-top:1px solid var(--line);font-size:12px;line-height:2
+}
+@media(max-width:750px){
+.hero{grid-template-columns:1fr;padding-top:35px}
+.grid{grid-template-columns:1fr}
+nav{display:none}
+.form-grid{grid-template-columns:1fr}
+section{padding:28px 5%}
+header{padding:15px 5%}
+.chat-input{flex-wrap:wrap}
+.chat-input button{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">BODY<span>WISE.</span></div>
+ <nav>
+  <a href="#features">المميزات</a>
+  <a href="#calculator">الحاسبات</a>
+  <a href="#assistant">المساعد الذكي</a>
+  <a href="#about">عن المشروع</a>
+ </nav>
+ <a href="#calculator"><button class="btn">ابدأ الآن</button></a>
+</header>
+
+<div class="hero">
+ <div>
+  <div class="tag">✦ YOUR PERSONAL HEALTH COMPANION</div>
+  <h1>افهم جسمك،<br><span>واعتنِ بصحتك.</span></h1>
+  <p>
+  اكتشف احتياجات جسمك وتعرف على أساسيات التغذية
+  والنشاط البدني من خلال منصة صحية سهلة وذكية.
+  </p>
+  <a href="#calculator"><button class="btn">اكتشف احتياجاتك ←</button></a>
+ </div>
+
+ <div class="hero-card">
+  <div class="tag">BODYWISE HEALTH</div>
+  <div class="big">01</div>
+  <h2>رحلتك نحو صحة أفضل</h2>
+  <p>معلومات صحية مبسطة، أدوات حسابية، ونصائح تساعدك على بناء عادات صحية.</p>
+  <div style="color:var(--mint);font-size:13px">✦ صحتك تستحق الاهتمام</div>
+ </div>
+</div>
+
+<section id="features">
+ <h2 class="section-title">ماذا يقدم BODYWISE؟</h2>
+ <p class="sub">أدوات صحية في مكان واحد.</p>
+
+ <div class="grid">
+  <div class="card">
+   <div class="icon">🔥</div>
+   <h3>السعرات الحرارية</h3>
+   <p>تقدير احتياج الطاقة اليومي للبالغين حسب بيانات الجسم والنشاط.</p>
+  </div>
+  <div class="card">
+   <div class="icon">🥩</div>
+   <h3>البروتين</h3>
+   <p>التعرف على مصادر البروتين وأهميته للجسم.</p>
+  </div>
+  <div class="card">
+   <div class="icon">⚖️</div>
+   <h3>مؤشر BMI</h3>
+   <p>حساب مؤشر كتلة الجسم وتوضيح معناه للبالغين.</p>
+  </div>
+  <div class="card">
+   <div class="icon">💧</div>
+   <h3>الماء</h3>
+   <p>التعرف على أهمية السوائل والترطيب.</p>
+  </div>
+  <div class="card">
+   <div class="icon">🏃</div>
+   <h3>النشاط البدني</h3>
+   <p>التعرف على مستويات النشاط وأثرها في الصحة.</p>
+  </div>
+  <div class="card">
+   <div class="icon">🤖</div>
+   <h3>المساعد الذكي</h3>
+   <p>اسأل عن التغذية والنوم والرياضة واحصل على إرشادات توعوية.</p>
+  </div>
+ </div>
+</section>
+
+<section id="calculator">
+ <h2 class="section-title">حاسبتك الصحية</h2>
+ <p class="sub">أدخل بياناتك للحصول على معلومات صحية مناسبة.</p>
+
+ <div class="card">
+  <div class="form-grid">
+   <div>
+    <label>العمر بالسنوات</label>
+    <input id="age" type="number" min="1" max="100" placeholder="مثال: 20">
+   </div>
+   <div>
+    <label>الجنس للمعادلات الحسابية للبالغين</label>
+    <select id="sex">
+     <option value="male">ذكر</option>
+     <option value="female">أنثى</option>
+    </select>
+   </div>
+   <div>
+    <label>الوزن بالكيلوغرام</label>
+    <input id="weight" type="number" min="1" max="300" placeholder="مثال: 70">
+   </div>
+   <div>
+    <label>الطول بالسنتيمتر</label>
+    <input id="height" type="number" min="50" max="250" placeholder="مثال: 175">
+   </div>
+   <div>
+    <label>مستوى النشاط</label>
+    <select id="activity">
+     <option value="1.2">قليل الحركة</option>
+     <option value="1.375">نشاط خفيف</option>
+     <option value="1.55">نشاط متوسط</option>
+     <option value="1.725">نشاط مرتفع</option>
+     <option value="1.9">نشاط مرتفع جداً</option>
+    </select>
+   </div>
+  </div>
+
+  <br>
+  <button class="btn" onclick="calculate()">احسب النتائج ✦</button>
+  <div id="result" class="result"></div>
+
+  <div class="notice">
+   هذه الحاسبة تعليمية وليست أداة تشخيص طبي.
+   نتائج البالغين تقريبية. للأطفال والمراهقين نستخدم
+   تقييم النمو المناسب للعمر، ولا نقدم أهداف تنحيف أو تقييد سعرات.
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2 class="section-title">نصائح لصحة أفضل</h2>
+ <p class="sub">عادات بسيطة تصنع فرقاً كبيراً.</p>
+
+ <div class="grid">
+  <div class="card">
+   <div class="icon">🥗</div>
+   <h3>التغذية المتوازنة</h3>
+   <p>نوّع طعامك بين الخضروات والفواكه ومصادر البروتين والحبوب.</p>
+  </div>
+  <div class="card">
+   <div class="icon">😴</div>
+   <h3>النوم الجيد</h3>
+   <p>اهتم بجدول نوم منتظم يناسب عمرك واحتياجاتك.</p>
+  </div>
+  <div class="card">
+   <div class="icon">🚶</div>
+   <h3>الحركة اليومية</h3>
+   <p>اجعل المشي والأنشطة الممتعة جزءاً من يومك.</p>
+  </div>
+ </div>
+</section>
+
+<section id="assistant">
+ <h2 class="section-title">🤖 مساعد BODYWISE الذكي</h2>
+ <p class="sub">مساعدك التوعوي المدعوم بالذكاء الاصطناعي.</p>
+
+ <div class="assistant">
+  <div class="status" id="status">● جاهز لاستقبال أسئلتك</div>
+
+  <div class="chat" id="chat">
+   <div class="msg bot">
+    مرحباً بك! أنا مساعد BODYWISE الذكي 🌱
+
+    أستطيع مساعدتك في فهم التغذية والنوم والرياضة والعادات الصحية.
+
+    كيف أستطيع مساعدتك اليوم؟
+   </div>
+  </div>
+
+  <div class="chat-input">
+   <input id="question"
+    placeholder="اسألني أي سؤال صحي..."
+    onkeydown="if(event.key==='Enter')ask()">
+
+   <button class="btn" id="sendBtn" onclick="ask()">إرسال ↑</button>
+  </div>
+
+  <p class="small">
+   المساعد يستخدم Google Gemini عبر خادمك المحلي.
+   لا تقدم معلومات شخصية حساسة. إجاباته توعوية ولا تستبدل الطبيب.
+  </p>
+ </div>
+</section>
+
+<section id="about">
+ <h2 class="section-title">عن BODYWISE</h2>
+ <div class="card">
+  <h3 style="color:var(--green)">صحتك تبدأ بالمعرفة.</h3>
+  <p>
+   BODYWISE مشروع توعوي رقمي يهدف إلى نشر الثقافة الصحية
+   وتبسيط المعلومات المتعلقة بالتغذية والنشاط البدني،
+   ومساعدة الأفراد على فهم أجسامهم بطريقة سهلة وآمنة.
+  </p>
+  <p>نسعى إلى توظيف التقنية في خدمة صحة الإنسان والمجتمع.</p>
+ </div>
+</section>
+
+<footer>
+ <div class="logo">BODY<span>WISE.</span></div>
+ <p>افهم جسمك، واعتنِ بصحتك.</p>
+ مشروع توعوي تعليمي مستقل © 2026
+ <br>المعلومات لا تغني عن استشارة الطبيب أو أخصائي التغذية.
+</footer>
+
+<script>
+
+function calculate(){
+ const age=Number(document.getElementById('age').value);
+ const w=Number(document.getElementById('weight').value);
+ const h=Number(document.getElementById('height').value);
+ const sex=document.getElementById('sex').value;
+ const activity=Number(document.getElementById('activity').value);
+ const out=document.getElementById('result');
+
+ if(!age||!w||!h||age<1||age>100||w<=0||h<50||h>250||w>300){
+  alert('يرجى إدخال بيانات صحيحة');
+  return;
+ }
+
+ out.style.display='block';
+
+ if(age<18){
+  out.innerHTML=`
+   <h3>🌱 صحتك ونموك أولويتنا</h3>
+   <p>لأن عمرك أقل من 18 سنة، لا نستخدم معادلات البالغين لتحديد وزنك المثالي أو سعراتك أو احتياجك من البروتين.</p>
+   <p>جسمك في مرحلة نمو وتطور، واحتياجاته تختلف حسب العمر والجنس ومرحلة النمو.</p>
+   <p>اهتم بتناول وجبات متنوعة، والنوم الكافي، والنشاط الممتع.</p>
+   <p>يمكن لطبيب أو أخصائي تغذية أطفال تقييم احتياجاتك.</p>
+   <strong>BODYWISE يتمنى لك صحة ونمواً سليماً 💚</strong>`;
+  return;
+ }
+
+ const bmi=w/((h/100)**2);
+ const bmr=10*w+6.25*h-5*age+(sex==='male'?5:-161);
+ const calories=Math.round(bmr*activity);
+ const proteinMin=(w*.8).toFixed(1);
+ const proteinMax=(w*1.2).toFixed(1);
+ const water=Math.round(w*30);
+ const low=(18.5*((h/100)**2)).toFixed(1);
+ const high=(24.9*((h/100)**2)).toFixed(1);
+
+ let category=bmi<18.5?'أقل من النطاق المرجعي':
+ bmi<25?'ضمن النطاق المرجعي':
+ bmi<30?'أعلى من النطاق المرجعي':
+ 'أعلى من النطاق المرجعي بشكل أكبر';
+
+ out.innerHTML=`
+ <h3>✦ نتائجك التقديرية</h3>
+ <div class="grid">
+  <div class="card">
+   <p>السعرات اليومية التقديرية للمحافظة على الوزن</p>
+   <div class="result-number">${calories.toLocaleString('en-US')}</div>
+   <small>سعرة تقريباً</small>
+  </div>
+  <div class="card">
+   <p>البروتين اليومي المرجعي</p>
+   <div class="result-number">${proteinMin}–${proteinMax}</div>
+   <small>غرام</small>
+  </div>
+  <div class="card">
+   <p>مؤشر كتلة الجسم BMI</p>
+   <div class="result-number">${bmi.toFixed(1)}</div>
+   <small>${category}</small>
+  </div>
+  <div class="card">
+   <p>تقدير السوائل اليومي</p>
+   <div class="result-number">${water}</div>
+   <small>مل تقريباً، ويتغير حسب الظروف</small>
+  </div>
+  <div class="card">
+   <p>النطاق المرجعي للوزن حسب BMI للبالغين</p>
+   <div class="result-number">${low}–${high}</div>
+   <small>كيلوغرام، ليس هدفاً شخصياً</small>
+  </div>
+ </div>
+ <p class="small">
+ هذه تقديرات عامة للبالغين وليست وصفة غذائية.
+ تختلف الاحتياجات حسب الحالة الصحية والظروف الفردية.
+ </p>`;
+}
+
+// مساعد Gemini الحقيقي
+
+async function ask(){
+
+ const input=document.getElementById('question');
+ const chat=document.getElementById('chat');
+ const button=document.getElementById('sendBtn');
+ const status=document.getElementById('status');
+
+ const q=input.value.trim();
+
+ if(!q)return;
+
+ // عرض رسالة المستخدم
+ const user=document.createElement('div');
+ user.className='msg user';
+ user.textContent=q;
+ chat.appendChild(user);
+
+ // مسح مربع السؤال
+ input.value='';
+
+ // منع الإرسال المتكرر
+ button.disabled=true;
+ button.textContent='انتظر...';
+ status.textContent='● جاري الاتصال بالمساعد الذكي...';
+
+ // رسالة انتظار
+ const loading=document.createElement('div');
+ loading.className='msg bot';
+ loading.textContent='BODYWISE يفكر في إجابتك... 💚';
+ chat.appendChild(loading);
+
+ chat.scrollTop=chat.scrollHeight;
+
+ try{
+
+  const response=await fetch('http://127.0.0.1:5000/chat',{
+   method:'POST',
+   headers:{
+    'Content-Type':'application/json'
+   },
+   body:JSON.stringify({
+    message:q
+   })
+  });
+
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error||'تعذر الحصول على الإجابة');
+  }
+
+  if(!data.reply){
+   throw new Error('وصل رد فارغ من المساعد');
+  }
+
+  loading.textContent=data.reply;
+  status.textContent='● المساعد متصل بنجاح';
+
+ }catch(error){
+
+  console.error(error);
+
+  loading.textContent=
+  'عذراً، لم أتمكن من الاتصال بالمساعد. تأكد من تشغيل خادم Python واتصال الإنترنت.';
+
+  status.textContent='● تعذر الاتصال بالمساعد';
+
+ }finally{
+
+  button.disabled=false;
+  button.textContent='إرسال ↑';
+  chat.scrollTop=chat.scrollHeight;
+
+ }
+}
+
+</script>
+</body>
+</html>
